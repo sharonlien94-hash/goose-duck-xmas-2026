@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 臭鵝與臭鴨的聖誕奇遇 🎄</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Noto Sans TC for healing Korean/Japanese storybook aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              dark: '#0B2017',
+              DEFAULT: '#0F291E',
+              light: '#183E2E',
+              soft: '#24523E'
+            },
+            wine: {
+              dark: '#6B1219',
+              DEFAULT: '#8E1B24',
+              light: '#B02732'
+            },
+            gold: {
+              DEFAULT: '#F3C65F',
+              light: '#FFE7A3',
+              dark: '#C9962B'
+            },
+            cream: {
+              DEFAULT: '#FFFDF7',
+              warm: '#F9F3E3',
+              border: '#E8D5A7'
+            }
+          },
+          fontFamily: {
+            rounded: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Healing Hand-Drawn & Festive Styles */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #194230 0%, #0F291E 55%, #091A13 100%);
+      color: #FFFDF7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle paper texture for cream cards */
+    .paper-card {
+      background-color: #FFFDF7;
+      background-image:
+        radial-gradient(rgba(201, 150, 43, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(142, 27, 36, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      color: #2C221E;
+      box-shadow:
+        0 18px 40px -10px rgba(0, 0, 0, 0.55),
+        0 0 0 2px #E6C87A,
+        inset 0 0 24px rgba(243, 198, 95, 0.18);
+    }
+
+    /* Top String Lights Animation */
+    @keyframes twinkleWarm {
+      0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 229, 153, 0.95)); }
+      50% { opacity: 0.45; transform: scale(0.88); filter: drop-shadow(0 0 2px rgba(255, 229, 153, 0.3)); }
+    }
+    @keyframes twinkleRed {
+      0%, 100% { opacity: 0.5; transform: scale(0.9); filter: drop-shadow(0 0 3px rgba(235, 77, 85, 0.4)); }
+      50% { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(255, 99, 110, 0.95)); }
+    }
+    .bulb-gold { animation: twinkleWarm 2.4s infinite ease-in-out; }
+    .bulb-red { animation: twinkleRed 2.8s infinite ease-in-out; }
+    .bulb-green { animation: twinkleWarm 3.1s infinite ease-in-out 0.7s; }
+
+    /* Gentle floating animation for characters */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
+    }
+    .float-slow {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Pop-in card animation */
+    @keyframes stageEnter {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stage-enter {
+      animation: stageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Memory Card 3D Flip */
+    .memory-card {
+      perspective: 900px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .memory-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .memory-card.flipped .memory-card-inner,
+    .memory-card.matched .memory-card-inner {
+      transform: rotateY(180deg);
+    }
+    .memory-card-front,
+    .memory-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .memory-card-back {
+      background: linear-gradient(145deg, #9B1D27 0%, #731119 100%);
+      border: 2px solid #F3C65F;
+      box-shadow: inset 0 0 12px rgba(243, 198, 95, 0.3);
+    }
+    .memory-card-front {
+      background: #FFFDF7;
+      border: 2px solid #E5C16C;
+      transform: rotateY(180deg);
+    }
+    .memory-card.matched .memory-card-front {
+      border-color: #F3C65F;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF5D6 100%);
+      box-shadow: 0 0 16px rgba(243, 198, 95, 0.75);
+    }
+
+    /* Swimming Pool Water Ripples & Wiggle */
+    @keyframes swimBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+    .swim-bob {
+      animation: swimBob 0.45s infinite ease-in-out;
+    }
+
+    @keyframes waterScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: -60px 0; }
+    }
+    .pool-water {
+      background: linear-gradient(180deg, #5AC8FA 0%, #34AADC 50%, #248EC2 100%);
+      background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.28) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 70%, rgba(255,255,255,0.22) 0%, transparent 50%),
+        linear-gradient(180deg, #62D0FF 0%, #2A9FD6 100%);
+      animation: waterScroll 3s linear infinite;
+    }
+
+    /* Gashapon Capsule Shake & Drop */
+    @keyframes machineShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-4deg); }
+      40% { transform: rotate(4deg); }
+      60% { transform: rotate(-3deg); }
+      80% { transform: rotate(3deg); }
+    }
+    .shake-machine {
+      animation: machineShake 0.65s ease-in-out;
+    }
+
+    @keyframes capsuleDrop {
+      0% { transform: translateY(-55px) scale(0.4) rotate(-180deg); opacity: 0; }
+      60% { transform: translateY(6px) scale(1.08) rotate(15deg); opacity: 1; }
+      80% { transform: translateY(-4px) scale(0.97) rotate(-6deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .capsule-drop {
+      animation: capsuleDrop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Festive Button Shine */
+    .btn-festive {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-festive:active {
+      transform: scale(0.96);
+    }
+    .btn-festive::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      transform: rotate(25deg);
+      transition: left 0.55s ease;
+    }
+    .btn-festive:hover::after {
+      left: 130%;
+    }
+
+    /* Gold foil ticket border */
+    .ticket-border {
+      background: linear-gradient(135deg, #FFFDF7 0%, #FFF7E2 100%);
+      border: 3px solid #D9A438;
+      box-shadow:
+        0 12px 30px rgba(107, 18, 25, 0.22),
+        inset 0 0 0 3px #FFFDF7,
+        inset 0 0 0 5px #E8C56B;
+    }
+  </style>
+</head>
+<body class="selection:bg-wine selection:text-cream">
+
+  <!-- Ambient Snow & Confetti Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Top Fairy String Lights -->
+  <header class="relative z-30 w-full overflow-hidden select-none">
+    <svg class="w-full h-14 sm:h-16" viewBox="0 0 1200 75" preserveAspectRatio="none">
+      <!-- Garland Wire -->
+      <path d="M-10,8 Q150,48 300,12 T600,12 T900,12 T1210,8" fill="none" stroke="#1E4D38" stroke-width="4" />
+      <path d="M-10,8 Q150,48 300,12 T600,12 T900,12 T1210,8" fill="none" stroke="#C9962B" stroke-width="1.5" stroke-dasharray="4 4" />
+      <!-- Bulbs -->
+      <g class="bulb-gold">
+        <rect x="72" y="21" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="75" cy="34" rx="6.5" ry="9.5" fill="#FFE599"/>
+      </g>
+      <g class="bulb-red">
+        <rect x="162" y="27" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="165" cy="40" rx="6.5" ry="9.5" fill="#FF6B78"/>
+      </g>
+      <g class="bulb-green">
+        <rect x="252" y="16" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="255" cy="29" rx="6.5" ry="9.5" fill="#7CE8A8"/>
+      </g>
+      <g class="bulb-gold">
+        <rect x="352" y="23" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="355" cy="36" rx="6.5" ry="9.5" fill="#FFE599"/>
+      </g>
+      <g class="bulb-red">
+        <rect x="452" y="27" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="455" cy="40" rx="6.5" ry="9.5" fill="#FF6B78"/>
+      </g>
+      <g class="bulb-gold">
+        <rect x="552" y="15" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="555" cy="28" rx="6.5" ry="9.5" fill="#FFE599"/>
+      </g>
+      <g class="bulb-green">
+        <rect x="652" y="23" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="655" cy="36" rx="6.5" ry="9.5" fill="#7CE8A8"/>
+      </g>
+      <g class="bulb-red">
+        <rect x="752" y="27" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="755" cy="40" rx="6.5" ry="9.5" fill="#FF6B78"/>
+      </g>
+      <g class="bulb-gold">
+        <rect x="852" y="15" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="855" cy="28" rx="6.5" ry="9.5" fill="#FFE599"/>
+      </g>
+      <g class="bulb-red">
+        <rect x="952" y="24" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="955" cy="37" rx="6.5" ry="9.5" fill="#FF6B78"/>
+      </g>
+      <g class="bulb-green">
+        <rect x="1052" y="26" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="1055" cy="39" rx="6.5" ry="9.5" fill="#7CE8A8"/>
+      </g>
+      <g class="bulb-gold">
+        <rect x="1142" y="14" width="6" height="6" rx="1" fill="#2E3B32"/>
+        <ellipse cx="1145" cy="27" rx="6.5" ry="9.5" fill="#FFE599"/>
+      </g>
+    </svg>
+
+    <!-- Top Control Bar: Stage Progress & Sound Toggle -->
+    <div class="max-w-xl mx-auto px-4 -mt-3 pb-2 flex items-center justify-between gap-2">
+      <!-- Progress Pills -->
+      <div id="progress-bar" class="hidden flex-1 items-center gap-1.5 bg-pine-dark/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-gold/30">
+        <span class="text-xs text-gold-light font-bold whitespace-nowrap mr-1">闖關進度</span>
+        <div class="flex-1 flex items-center gap-1">
+          <div id="prog-1" class="h-2 flex-1 rounded-full bg-white/20 transition-all duration-500"></div>
+          <div id="prog-2" class="h-2 flex-1 rounded-full bg-white/20 transition-all duration-500"></div>
+          <div id="prog-3" class="h-2 flex-1 rounded-full bg-white/20 transition-all duration-500"></div>
+          <div id="prog-4" class="h-2 flex-1 rounded-full bg-white/20 transition-all duration-500"></div>
+          <div id="prog-5" class="h-2 flex-1 rounded-full bg-white/20 transition-all duration-500"></div>
+        </div>
+        <span id="prog-label" class="text-xs text-gold font-bold ml-1">1/5</span>
+      </div>
+
+      <!-- Sound Toggle Button -->
+      <button id="sound-toggle" onclick="toggleSound()" aria-label="切換音效"
+        class="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pine-light/90 hover:bg-pine-soft text-gold-light border border-gold/40 text-xs font-bold shadow-md transition">
+        <span id="sound-icon">🔔</span>
+        <span id="sound-text">聖誕音效：開</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main class="relative z-20 max-w-xl mx-auto px-4 pt-2 pb-14">
+
+    <!-- ==================== INTRO SCREEN ==================== -->
+    <section id="stage-0" class="stage-enter paper-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+      <!-- Corner Pine & Berry Decorations -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-wine/10 text-wine border border-wine/25 text-xs font-bold mb-3">
+        <span>🎄</span>
+        <span>2026.12.25 聖誕特別企劃</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-black text-pine tracking-tight leading-snug">
+        2026 臭鵝與臭鴨的<br class="sm:hidden" />聖誕奇遇
+      </h1>
+      <p class="text-sm sm:text-base text-wine font-bold mt-1.5">
+        專屬臭鴨的聖誕闖關小禮物 🎄
+      </p>
+
+      <!-- Hand-Drawn Style Hero Illustration: 臭鵝 (Santa Hat) & 臭鴨 (Scarf) Cuddling under Mistletoe -->
+      <div class="my-5 flex justify-center">
+        <div class="w-full max-w-[310px] rounded-2xl bg-gradient-to-b from-[#173B2B] via-[#1E4A36] to-[#122E21] p-4 border-2 border-gold shadow-inner relative float-slow">
+          <svg viewBox="0 0 320 230" class="w-full h-auto overflow-visible">
+            <!-- Soft Starry Glow Background -->
+            <circle cx="160" cy="122" r="88" fill="#FFE599" opacity="0.12" />
+            <circle cx="160" cy="122" r="64" fill="#FFE599" opacity="0.12" />
+
+            <!-- Twinkling Stars -->
+            <g fill="#FFE599">
+              <path d="M52,44 L54,50 L60,52 L54,54 L52,60 L50,54 L44,52 L50,50 Z" />
+              <path d="M268,48 L270,54 L276,56 L270,58 L268,64 L266,58 L260,56 L266,54 Z" />
+              <circle cx="88" cy="30" r="2.2" />
+              <circle cx="235" cy="34" r="2.5" />
+              <circle cx="40" cy="115" r="2" />
+              <circle cx="282" cy="122" r="2" />
+            </g>
+
+            <!-- Hanging Mistletoe at Top Center -->
+            <g transform="translate(160, 14)">
+              <line x1="0" y1="-14" x2="0" y2="8" stroke="#F3C65F" stroke-width="2" />
+              <path d="M0,8 C-14,2 -24,10 -18,22 C-10,24 -3,16 0,8 Z" fill="#469D6C" stroke="#24523E" stroke-width="1.5" />
+              <path d="M0,8 C14,2 24,10 18,22 C10,24 3,16 0,8 Z" fill="#57B57E" stroke="#24523E" stroke-width="1.5" />
+              <circle cx="-3" cy="18" r="3.5" fill="#D93848" />
+              <circle cx="4" cy="19" r="3.5" fill="#F04E5E" />
+              <circle cx="0" cy="23" r="3.2" fill="#B82534" />
+            </g>
+
+            <!-- Snowy Ground -->
+            <ellipse cx="160" cy="204" rx="125" ry="20" fill="#FFFDF7" opacity="0.95" />
+            <ellipse cx="160" cy="206" rx="110" ry="14" fill="#EBF3F5" />
+
+            <!-- Floating Little Heart Between Them -->
+            <path d="M160,82 C156,75 146,76 146,84 C146,92 160,100 160,100 C160,100 174,92 174,84 C174,76 164,75 160,82 Z"
+                  fill="#FF6B78" stroke="#FFFDF7" stroke-width="1.5" />
+
+            <!-- LEFT CHARACTER: 臭鵝 (Cute White Goose with Red Santa Hat) -->
+            <g transform="translate(106, 118)">
+              <!-- Goose Feet -->
+              <path d="M-12,72 L-16,83 L-23,83 M-16,83 L-11,84" stroke="#E88B38" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M8,72 L10,83 L4,84 M10,83 L16,83" stroke="#E88B38" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <!-- Goose Plump Body & Long Graceful Neck -->
+              <path d="M-24,42 C-32,58 -22,76 2,76 C24,76 34,60 26,42 C21,30 14,16 14,-8 C14,-26 -14,-26 -14,-8 C-14,14 -18,28 -24,42 Z"
+                    fill="#FFFDF7" stroke="#5A4A42" stroke-width="2.4" stroke-linejoin="round" />
+              <!-- Soft Wing -->
+              <path d="M-14,34 C-24,44 -20,62 -4,62 C6,62 10,50 2,40" fill="#F7F1E3" stroke="#5A4A42" stroke-width="2" stroke-linecap="round" />
+              <!-- Cozy Red Collar Ribbon -->
+              <path d="M-12,12 Q0,18 12,12" stroke="#B02732" stroke-width="5" stroke-linecap="round" fill="none" />
+              <circle cx="4" cy="16" r="3.5" fill="#F3C65F" stroke="#5A4A42" stroke-width="1.2" />
+              <!-- Goose Eyes & Rosy Cheeks -->
+              <circle cx="-5" cy="-11" r="2.6" fill="#3B2E2A" />
+              <circle cx="8" cy="-11" r="2.6" fill="#3B2E2A" />
+              <circle cx="-9" cy="-6" r="4" fill="#FF9AA2" opacity="0.65" />
+              <circle cx="12" cy="-6" r="4" fill="#FF9AA2" opacity="0.65" />
+              <!-- Cute Orange Goose Beak -->
+              <path d="M1,-8 C9,-9 15,-6 14,-2 C13,2 4,2 0,-1 Z" fill="#F59B42" stroke="#5A4A42" stroke-width="1.8" stroke-linejoin="round" />
+              <!-- Red Santa Hat on Goose -->
+              <g transform="translate(-1, -22) rotate(-10)">
+                <path d="M-14,4 C-12,-14 6,-22 18,-10 C22,-6 23,0 20,4 Z" fill="#B82534" stroke="#5A4A42" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="21" cy="-6" r="4.8" fill="#FFFDF7" stroke="#5A4A42" stroke-width="1.8" />
+                <rect x="-16" y="1" width="32" height="7" rx="3.5" fill="#FFFDF7" stroke="#5A4A42" stroke-width="1.8" />
+              </g>
+            </g>
+
+            <!-- RIGHT CHARACTER: 臭鴨 (Cute Cream-Yellow Duck with Red & Gold Striped Scarf) -->
+            <g transform="translate(212, 128)">
+              <!-- Duck Feet -->
+              <path d="M-10,62 L-13,73 L-19,73 M-13,73 L-8,74" stroke="#E88B38" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M10,62 L12,73 L6,74 M12,73 L18,73" stroke="#E88B38" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <!-- Duck Chubby Body -->
+              <ellipse cx="0" cy="40" rx="26" ry="25" fill="#FFE89E" stroke="#5A4A42" stroke-width="2.4" />
+              <!-- Duck Round Head -->
+              <circle cx="0" cy="2" r="21" fill="#FFE89E" stroke="#5A4A42" stroke-width="2.4" />
+              <!-- Cute Hair Tuft -->
+              <path d="M-3,-19 C-5,-26 1,-27 2,-20 C5,-25 9,-23 6,-18" fill="none" stroke="#5A4A42" stroke-width="2" stroke-linecap="round" />
+              <!-- Wing hugging toward Goose -->
+              <path d="M-18,32 C-28,34 -30,48 -18,52 C-10,54 -8,42 -14,36" fill="#FAD975" stroke="#5A4A42" stroke-width="2" stroke-linecap="round" />
+              <!-- Red & Gold Striped Scarf -->
+              <path d="M-17,19 Q0,26 17,19 L19,26 Q0,33 -19,26 Z" fill="#A8242E" stroke="#5A4A42" stroke-width="2" stroke-linejoin="round" />
+              <line x1="-8" y1="21" x2="-9" y2="28" stroke="#F3C65F" stroke-width="3" />
+              <line x1="6" y1="22" x2="7" y2="29" stroke="#F3C65F" stroke-width="3" />
+              <!-- Scarf Tail -->
+              <path d="M8,25 L14,44 L22,41 L16,23 Z" fill="#A8242E" stroke="#5A4A42" stroke-width="2" stroke-linejoin="round" />
+              <line x1="11" y1="33" x2="18" y2="31" stroke="#F3C65F" stroke-width="2.5" />
+              <!-- Duck Eyes & Blush -->
+              <circle cx="-8" cy="-1" r="2.7" fill="#3B2E2A" />
+              <circle cx="6" cy="-1" r="2.7" fill="#3B2E2A" />
+              <circle cx="-12" cy="4" r="4.2" fill="#FF8C94" opacity="0.7" />
+              <circle cx="11" cy="4" r="4.2" fill="#FF8C94" opacity="0.7" />
+              <!-- Cute Duck Bill -->
+              <ellipse cx="-2" cy="5" rx="8" ry="4.5" fill="#F59B42" stroke="#5A4A42" stroke-width="1.8" />
+            </g>
+
+            <!-- Name Tags -->
+            <g transform="translate(96, 212)">
+              <rect x="-26" y="-10" width="52" height="18" rx="9" fill="#8E1B24" />
+              <text x="0" y="3" text-anchor="middle" fill="#FFFDF7" font-size="10" font-weight="bold">臭鵝 🦢</text>
+            </g>
+            <g transform="translate(216, 212)">
+              <rect x="-26" y="-10" width="52" height="18" rx="9" fill="#183E2E" />
+              <text x="0" y="3" text-anchor="middle" fill="#FFE599" font-size="10" font-weight="bold">臭鴨 🦆</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-sm text-stone-600 leading-relaxed mb-6 px-2">
+        親愛的臭鴨，聖誕老公公託臭鵝準備了 <span class="font-bold text-wine">5 個聖誕小關卡</span>，<br class="hidden sm:inline" />
+        通關後就能解鎖<span class="font-bold text-pine">「唯一限定聖誕盲盒扭蛋」</span>與專屬卡片喔！
+      </p>
+
+      <button onclick="startAdventure()"
+        class="btn-festive w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-wine to-wine-light text-cream font-black text-lg shadow-lg shadow-wine/30 border-2 border-gold/70 flex items-center justify-center gap-2 mx-auto">
+        <span>開始聖誕大冒險</span>
+        <span>✨</span>
+      </button>
+    </section>
+
+    <!-- ==================== STAGE 1: 走心 3 題默契問答 ==================== -->
+    <section id="stage-1" class="hidden stage-enter paper-card rounded-3xl p-6 sm:p-8 relative">
+      <div class="flex items-center justify-between mb-4">
+        <span class="px-3 py-1 rounded-full bg-pine text-gold-light text-xs font-bold">
+          第一關 · 走心默契問答
+        </span>
+        <span id="quiz-counter" class="text-xs font-bold text-wine bg-wine/10 px-3 py-1 rounded-full">
+          第 1 / 3 題
+        </span>
+      </div>
+
+      <!-- Mini Header Couple Avatar -->
+      <div class="flex items-center gap-3 bg-cream-warm p-3.5 rounded-2xl border border-cream-border mb-5">
+        <div class="w-12 h-12 rounded-full bg-pine flex items-center justify-center text-2xl shrink-0 border-2 border-gold">
+          🦢
+        </div>
+        <div>
+          <p class="text-xs font-bold text-wine">臭鵝的真心話拷問時間 💛</p>
+          <p class="text-xs text-stone-600">憑直覺選一個最貼近你心裡的答案吧～</p>
+        </div>
+      </div>
+
+      <h2 id="quiz-question" class="text-lg sm:text-xl font-black text-pine leading-snug mb-4">
+        題目載入中...
+      </h2>
+
+      <!-- Options List -->
+      <div id="quiz-options" class="space-y-3"></div>
+
+      <!-- Sweet Praise Feedback Box (Hidden until an option is selected) -->
+      <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl bg-gradient-to-br from-wine/10 via-gold/15 to-cream-warm border-2 border-gold animate-fadeIn">
+        <div class="flex items-start gap-3">
+          <div class="text-2xl shrink-0 mt-0.5">🥰</div>
+          <div class="flex-1">
+            <p class="text-xs font-black text-wine tracking-wider uppercase mb-1">✨ 臭鵝誇誇時間 ✨</p>
+            <p id="quiz-praise-text" class="text-sm sm:text-base font-bold text-pine leading-relaxed"></p>
+          </div>
+        </div>
+        <button id="quiz-next-btn" onclick="nextQuizQuestion()"
+          class="btn-festive mt-4 w-full py-3 rounded-xl bg-pine hover:bg-pine-light text-gold-light font-bold text-sm shadow-md border border-gold/50">
+          下一題 ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: 極速聖誕泳池大對決 ==================== -->
+    <section id="stage-2" class="hidden stage-enter paper-card rounded-3xl p-5 sm:p-7 relative">
+      <div class="flex items-center justify-between mb-3">
+        <span class="px-3 py-1 rounded-full bg-pine text-gold-light text-xs font-bold">
+          第二關 · 極速聖誕泳池大對決
+        </span>
+        <span class="text-xs font-bold text-wine">🏊‍♂️ 贏過臭鵝才能過關！</span>
+      </div>
+
+      <h2 class="text-lg sm:text-xl font-black text-pine text-center">
+        臭鵝 vs 臭鴨 聖誕泳池衝刺賽！
+      </h2>
+      <p class="text-xs sm:text-sm text-stone-600 text-center mt-1 mb-4">
+        臭鵝游得超級快！狂按下方按鈕（或空白鍵）幫臭鴨加速衝向終點！
+      </p>
+
+      <!-- Christmas Swimming Pool Arena -->
+      <div class="relative rounded-2xl overflow-hidden border-4 border-wine shadow-inner select-none">
+        <!-- Pool Top Deck with Christmas Ornaments -->
+        <div class="bg-pine px-3 py-1.5 flex items-center justify-between text-[11px] text-gold-light font-bold">
+          <span>🎄 START 起點</span>
+          <span>❄️ 2026 聖誕暖暖溫水泳池 ❄️</span>
+          <span>🏁 FINISH 終點</span>
+        </div>
+
+        <!-- Pool Water Lanes -->
+        <div class="pool-water relative h-52 sm:h-56 px-3 py-3 flex flex-col justify-between">
+          <!-- Finish Checkered Line -->
+          <div class="absolute top-0 bottom-0 right-7 w-3 bg-[repeating-linear-gradient(0deg,#FFFDF7_0px,#FFFDF7_8px,#8E1B24_8px,#8E1B24_16px)] opacity-90 shadow"></div>
+          <div class="absolute top-1 right-2 text-lg">🚩</div>
+
+          <!-- Lane 1: 臭鵝 (CPU - Very Fast!) -->
+          <div class="relative h-20 flex items-center">
+            <div class="absolute left-1 top-0 bg-wine/85 text-cream text-[10px] font-bold px-2 py-0.5 rounded-full">
+              臭鵝選手 (極速模式🔥)
+            </div>
+            <!-- Swimmer Goose -->
+            <div id="swimmer-goose" class="absolute left-1 top-5 transition-transform duration-75" style="transform: translateX(0px);">
+              <div class="swim-bob relative flex items-center">
+                <!-- Water splash trail -->
+                <span class="text-xs text-white/90 mr-0.5 font-bold">💦</span>
+                <!-- Mini Goose SVG -->
+                <svg width="58" height="44" viewBox="0 0 70 52">
+                  <ellipse cx="32" cy="34" rx="20" ry="12" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                  <path d="M44,30 C48,20 48,12 43,10 C38,8 35,15 36,26" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                  <circle cx="43" cy="12" r="7" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                  <!-- Santa hat -->
+                  <path d="M36,8 C38,0 47,-2 51,5 Z" fill="#B82534" stroke="#4A3B32" stroke-width="1.5"/>
+                  <circle cx="52" cy="5" r="2.5" fill="#FFFDF7"/>
+                  <!-- Beak & Eye -->
+                  <path d="M49,11 L57,13 L49,15 Z" fill="#F59B42" stroke="#4A3B32" stroke-width="1.2"/>
+                  <circle cx="45" cy="11" r="1.5" fill="#2C221E"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Candy Cane Lane Divider -->
+          <div class="w-full h-3 rounded-full bg-[repeating-linear-gradient(90deg,#FFFDF7_0px,#FFFDF7_12px,#B02732_12px,#B02732_24px)] border border-white/60 shadow-sm flex items-center justify-around">
+            <span class="w-3.5 h-3.5 rounded-full bg-gold border border-wine shadow"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-gold border border-wine shadow"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-gold border border-wine shadow"></span>
+          </div>
+
+          <!-- Lane 2: 臭鴨 (Player) -->
+          <div class="relative h-20 flex items-center">
+            <div class="absolute left-1 top-0 bg-pine/85 text-gold-light text-[10px] font-bold px-2 py-0.5 rounded-full">
+              臭鴨選手 (你！🦆)
+            </div>
+            <!-- Swimmer Duck -->
+            <div id="swimmer-duck" class="absolute left-1 top-5 transition-transform duration-75" style="transform: translateX(0px);">
+              <div class="swim-bob relative flex items-center">
+                <span id="duck-splash" class="text-xs text-white mr-0.5 font-bold opacity-80">💦</span>
+                <!-- Mini Duck SVG -->
+                <svg width="58" height="44" viewBox="0 0 70 52">
+                  <ellipse cx="30" cy="34" rx="19" ry="12" fill="#FFE89E" stroke="#4A3B32" stroke-width="2"/>
+                  <circle cx="43" cy="18" r="10" fill="#FFE89E" stroke="#4A3B32" stroke-width="2"/>
+                  <!-- Red Scarf -->
+                  <path d="M34,26 Q43,30 51,26" stroke="#A8242E" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                  <path d="M36,27 L27,33" stroke="#A8242E" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Bill & Eye -->
+                  <ellipse cx="53" cy="19" rx="6" ry="3" fill="#F59B42" stroke="#4A3B32" stroke-width="1.4"/>
+                  <circle cx="45" cy="16" r="1.6" fill="#2C221E"/>
+                  <circle cx="42" cy="20" r="2.5" fill="#FF8C94" opacity="0.7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown / Status Overlay -->
+        <div id="swim-overlay" class="absolute inset-0 bg-pine-dark/75 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center">
+          <p id="swim-overlay-title" class="text-xl sm:text-2xl font-black text-gold-light mb-2">
+            準備好跟臭鵝比賽了嗎？
+          </p>
+          <p id="swim-overlay-sub" class="text-xs sm:text-sm text-cream/90 mb-4 max-w-xs">
+            提示：臭鵝可是泳池小霸王，開賽後要連點「用力划水」不能停喔！
+          </p>
+          <button id="swim-start-btn" onclick="startSwimRace()"
+            class="btn-festive px-7 py-3 rounded-2xl bg-gradient-to-r from-wine to-wine-light text-cream font-black text-base border-2 border-gold shadow-lg">
+            鳴槍開賽！🏊‍♂️💨
+          </button>
+        </div>
+      </div>
+
+      <!-- Tap Paddle Controls -->
+      <div class="mt-4">
+        <button id="paddle-btn" onpointerdown="paddleDuck(event)" disabled
+          class="w-full py-4 sm:py-5 rounded-2xl bg-gradient-to-b from-gold to-gold-dark disabled:opacity-45 text-pine-dark font-black text-xl sm:text-2xl shadow-lg border-2 border-pine active:scale-95 transition select-none flex items-center justify-center gap-2">
+          <span>用力划水！</span>
+          <span>🏊‍♂️💨</span>
+        </button>
+        <p class="text-[11px] text-center text-stone-500 mt-1.5">
+          手機請快速連點金色按鈕 · 電腦也可連按空白鍵 (Space)
+        </p>
+      </div>
+
+      <!-- Proceed Button after winning -->
+      <div id="swim-win-bar" class="hidden mt-4 pt-3 border-t border-cream-border text-center">
+        <button onclick="goToStage(3)"
+          class="btn-festive w-full py-3.5 rounded-2xl bg-pine hover:bg-pine-light text-gold-light font-black text-base shadow-md border border-gold">
+          臭鴨太強啦！前往第三關 ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: 16張 (4x4) 聖誕翻翻樂 ==================== -->
+    <section id="stage-3" class="hidden stage-enter paper-card rounded-3xl p-5 sm:p-7 relative">
+      <div class="flex items-center justify-between mb-2">
+        <span class="px-3 py-1 rounded-full bg-pine text-gold-light text-xs font-bold">
+          第三關 · 聖誕記憶翻翻樂
+        </span>
+        <span id="match-counter" class="text-xs font-bold text-wine bg-wine/10 px-3 py-1 rounded-full">
+          已配對：0 / 8 對
+        </span>
+      </div>
+
+      <h2 class="text-lg sm:text-xl font-black text-pine text-center">
+        臭鵝與臭鴨的 4×4 聖誕翻翻樂
+      </h2>
+      <p class="text-xs text-stone-600 text-center mt-0.5 mb-4">
+        找出 8 對相同的聖誕插畫卡牌，即可解鎖「唯一聖誕盲盒扭蛋機」！
+      </p>
+
+      <!-- 4x4 Grid -->
+      <div id="memory-grid" class="grid grid-cols-4 gap-2 sm:gap-3 aspect-square max-w-[420px] mx-auto">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <!-- Completion Banner -->
+      <div id="memory-complete" class="hidden mt-5 p-4 rounded-2xl bg-gradient-to-r from-pine to-pine-light text-cream text-center border-2 border-gold shadow-lg">
+        <p class="text-base sm:text-lg font-black text-gold-light mb-1">
+          🎉 太棒了！8 對聖誕回憶全部配對成功！
+        </p>
+        <p class="text-xs text-cream/90 mb-3">
+          「唯一聖誕盲盒扭蛋機」已經為臭鴨啟動囉！
+        </p>
+        <button onclick="goToStage(4)"
+          class="btn-festive w-full py-3 rounded-xl bg-gradient-to-r from-wine to-wine-light text-cream font-black text-sm sm:text-base border border-gold shadow">
+          前往抽唯一聖誕扭蛋 🎁
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: 唯一聖誕盲盒扭蛋機 (限定 1 抽) ==================== -->
+    <section id="stage-4" class="hidden stage-enter paper-card rounded-3xl p-5 sm:p-7 relative text-center">
+      <!-- Top Exclusive Badges -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-wine text-gold-light text-xs font-black tracking-wide shadow mb-2">
+        <span>✨ 唯一聖誕盲盒扭蛋機 · 限定只有 1 抽 ✨</span>
+      </div>
+      <div class="mb-4">
+        <span class="inline-block px-3 py-0.5 rounded-md bg-gold/30 text-pine text-xs font-black border border-gold-dark/40">
+          🏆 本券全宇宙僅此一張！
+        </span>
+      </div>
+
+      <!-- Gashapon Machine Illustration View -->
+      <div id="gashapon-machine-box" class="my-2">
+        <div id="gashapon-svg-wrap" class="max-w-[260px] mx-auto">
+          <svg viewBox="0 0 260 285" class="w-full h-auto overflow-visible">
+            <!-- Machine Top Cap -->
+            <path d="M68,36 C68,16 192,16 192,36 L202,48 L58,48 Z" fill="#8E1B24" stroke="#4A3B32" stroke-width="2.5"/>
+            <circle cx="130" cy="16" r="9" fill="#F3C65F" stroke="#4A3B32" stroke-width="2"/>
+            <!-- Glass Dome -->
+            <rect x="52" y="46" width="156" height="122" rx="46" fill="#EBF8FF" stroke="#4A3B32" stroke-width="3"/>
+            <path d="M72,62 C66,85 66,120 74,142" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+            <!-- Capsules Inside Dome -->
+            <g>
+              <!-- Red/Cream Capsule -->
+              <g transform="translate(95, 132) rotate(-18)">
+                <circle cx="0" cy="0" r="19" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                <path d="M-19,0 A19,19 0 0,1 19,0 Z" fill="#B02732" stroke="#4A3B32" stroke-width="2"/>
+              </g>
+              <!-- Pine Green Capsule -->
+              <g transform="translate(135, 136) rotate(15)">
+                <circle cx="0" cy="0" r="19" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                <path d="M-19,0 A19,19 0 0,1 19,0 Z" fill="#183E2E" stroke="#4A3B32" stroke-width="2"/>
+              </g>
+              <!-- Golden Special Capsule -->
+              <g transform="translate(168, 128) rotate(-25)">
+                <circle cx="0" cy="0" r="20" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                <path d="M-20,0 A20,20 0 0,1 20,0 Z" fill="#F3C65F" stroke="#4A3B32" stroke-width="2"/>
+                <text x="0" y="-4" text-anchor="middle" font-size="10" fill="#8E1B24" font-weight="bold">★</text>
+              </g>
+              <!-- Top Floating Capsules -->
+              <g transform="translate(115, 102) rotate(28)">
+                <circle cx="0" cy="0" r="17" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                <path d="M-17,0 A17,17 0 0,1 17,0 Z" fill="#F3C65F" stroke="#4A3B32" stroke-width="2"/>
+              </g>
+              <g transform="translate(152, 98) rotate(-12)">
+                <circle cx="0" cy="0" r="17" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2"/>
+                <path d="M-17,0 A17,17 0 0,1 17,0 Z" fill="#8E1B24" stroke="#4A3B32" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- Machine Base Body -->
+            <rect x="58" y="164" width="144" height="104" rx="18" fill="#8E1B24" stroke="#4A3B32" stroke-width="3"/>
+            <rect x="68" y="172" width="124" height="88" rx="12" fill="#A8242E"/>
+
+            <!-- Banner Plate -->
+            <rect x="78" y="176" width="104" height="22" rx="8" fill="#F3C65F" stroke="#4A3B32" stroke-width="1.8"/>
+            <text x="130" y="191" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0F291E">限定 1 抽 · 聖誕盲盒</text>
+
+            <!-- Crank Dial -->
+            <g id="gashapon-crank" transform="translate(102, 226)">
+              <circle cx="0" cy="0" r="20" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2.5"/>
+              <rect x="-16" y="-4" width="32" height="8" rx="4" fill="#F3C65F" stroke="#4A3B32" stroke-width="2"/>
+            </g>
+
+            <!-- Dispense Chute -->
+            <rect x="136" y="206" width="44" height="44" rx="10" fill="#2C1A1D" stroke="#F3C65F" stroke-width="2"/>
+            <text x="158" y="232" text-anchor="middle" font-size="9" fill="#FFE599" font-weight="bold">出口</text>
+
+            <!-- Machine Feet -->
+            <rect x="72" y="268" width="28" height="10" rx="5" fill="#F3C65F" stroke="#4A3B32" stroke-width="2"/>
+            <rect x="160" y="268" width="28" height="10" rx="5" fill="#F3C65F" stroke="#4A3B32" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <p id="gashapon-hint" class="text-xs sm:text-sm text-stone-600 mb-4">
+          深呼吸～點擊下方按鈕轉動這台全宇宙唯一的扭蛋機！
+        </p>
+
+        <button id="spin-gashapon-btn" onclick="spinGashapon()"
+          class="btn-festive w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-wine to-wine-light text-cream font-black text-lg shadow-lg border-2 border-gold">
+          轉動唯一扭蛋 🎁
+        </button>
+      </div>
+
+      <!-- Revealed Voucher Area (Shown after capsule opens) -->
+      <div id="voucher-reveal-box" class="hidden capsule-drop mt-2 text-left">
+        <!-- The Exclusive Voucher Card -->
+        <div id="voucher-card-dom" class="ticket-border rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <!-- Decorative Corner Ribbons -->
+          <div class="flex items-center justify-between border-b-2 border-dashed border-gold-dark/50 pb-2.5 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-wine text-cream text-[11px] font-black">
+              限定只有一張 · 終身有效
+            </span>
+            <span class="text-[11px] font-mono font-bold text-pine">
+              NO. 2026-1225-LOVE
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 mb-3">
+            <!-- Mini Emblem of 臭鵝 & 臭鴨 holding golden star -->
+            <div class="w-16 h-16 rounded-2xl bg-pine flex items-center justify-center shrink-0 border-2 border-gold shadow">
+              <svg viewBox="0 0 80 80" class="w-14 h-14">
+                <circle cx="40" cy="40" r="34" fill="#183E2E"/>
+                <!-- Goose mini -->
+                <circle cx="28" cy="42" r="11" fill="#FFFDF7"/>
+                <path d="M23,32 L28,20 L34,32 Z" fill="#B82534"/>
+                <circle cx="28" cy="20" r="2.2" fill="#FFFDF7"/>
+                <circle cx="31" cy="40" r="1.5" fill="#2C221E"/>
+                <path d="M35,42 L40,43 L35,45 Z" fill="#F59B42"/>
+                <!-- Duck mini -->
+                <circle cx="52" cy="44" r="11" fill="#FFE89E"/>
+                <path d="M43,52 Q52,56 61,52" stroke="#A8242E" stroke-width="3.5" fill="none"/>
+                <circle cx="49" cy="42" r="1.5" fill="#2C221E"/>
+                <ellipse cx="44" cy="45" rx="4" ry="2.2" fill="#F59B42"/>
+                <!-- Heart -->
+                <text x="40" y="25" text-anchor="middle" font-size="13">💛</text>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold text-wine">2026.12.25 聖誕特別發行</p>
+              <h3 class="text-lg sm:text-xl font-black text-pine leading-tight">
+                臭鵝專屬 · 聖誕終極願望兌換券
+              </h3>
+            </div>
+          </div>
+
+          <div class="bg-white/80 rounded-xl p-3 border border-gold/60 text-xs sm:text-sm text-stone-700 space-y-1.5 leading-relaxed">
+            <p class="font-bold text-pine">🎁 憑本券可向「臭鵝」無條件兌換以下任一特權一次：</p>
+            <ul class="list-disc list-inside text-stone-700 space-y-0.5 pl-1">
+              <li>臭鵝全天無條件黏踢踢陪伴 🦢❤️</li>
+              <li>專屬浪漫約會行程（臭鴨全權決定！）</li>
+              <li>任選一頓想吃的聖誕／新年美食大餐 🍽️</li>
+              <li>實現臭鴨心中的一個專屬小願望 ✨</li>
+            </ul>
+            <p class="text-[11px] text-wine font-bold pt-1">
+              ※ 本券全宇宙僅此一張，使用時請務必出示本券給臭鵝核銷喔！
+            </p>
+          </div>
+        </div>
+
+        <!-- Mandatory Screenshot & Save Reminder Box -->
+        <div class="mt-4 p-3.5 rounded-2xl bg-wine/10 border-2 border-wine/40 text-center">
+          <p class="text-xs sm:text-sm font-black text-wine leading-snug">
+            📸 請務必【截圖保存】或【下載】這張唯一兌換券，<br />
+            使用時要出示給臭鵝看喔！
+          </p>
+        </div>
+
+        <!-- Download Button & Safe Fallback Notice -->
+        <div class="mt-3 flex flex-col gap-2">
+          <button type="button" onclick="downloadVoucherImage(event)"
+            class="btn-festive w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold to-gold-dark text-pine-dark font-black text-base shadow-md border-2 border-pine flex items-center justify-center gap-2">
+            <span>下載兌換券圖片</span>
+            <span>💾</span>
+          </button>
+
+          <p id="download-status-msg" class="text-xs text-center text-stone-600 font-medium px-2">
+            若手機瀏覽器無法自動下載，請直接【手機截圖】保存這張畫面就可以囉！📱✨
+          </p>
+        </div>
+
+        <!-- Proceed to Final Card -->
+        <button type="button" onclick="goToStage(5)"
+          class="btn-festive mt-4 w-full py-4 rounded-2xl bg-gradient-to-r from-wine to-wine-light text-cream font-black text-base sm:text-lg shadow-lg border-2 border-gold">
+          前往領取最後的聖誕驚喜 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: 最終聖誕賀卡 ==================== -->
+    <section id="stage-5" class="hidden stage-enter relative">
+      <!-- Outer Gold-Trimmed Luxury Greeting Card -->
+      <div class="paper-card rounded-3xl overflow-hidden border-4 border-gold shadow-2xl">
+        <!-- Card Top Illustrated Header Banner -->
+        <div class="bg-gradient-to-b from-[#6B1219] via-[#8E1B24] to-[#0F291E] p-5 sm:p-6 text-center relative overflow-hidden">
+          <!-- Twinkling Stars -->
+          <div class="text-gold-light text-xs tracking-[0.25em] font-bold mb-2">
+            ✦ MERRY CHRISTMAS 2026 ✦
+          </div>
+
+          <!-- Romantic Night Sky Hug Illustration -->
+          <div class="max-w-[270px] mx-auto my-2">
+            <svg viewBox="0 0 280 175" class="w-full h-auto">
+              <!-- Moon & Stars -->
+              <circle cx="228" cy="36" r="18" fill="#FFE7A3" opacity="0.92" />
+              <circle cx="235" cy="32" r="15" fill="#7D1720" />
+              <path d="M52,32 L54,37 L59,39 L54,41 L52,46 L50,41 L45,39 L50,37 Z" fill="#FFE599" />
+              <path d="M140,22 L142,28 L148,30 L142,32 L140,38 L138,32 L132,30 L138,28 Z" fill="#FFE599" />
+              <circle cx="88" cy="24" r="2" fill="#FFFDF7" />
+              <circle cx="188" cy="26" r="2" fill="#FFFDF7" />
+
+              <!-- Pine Trees Silhouette -->
+              <path d="M22,155 L42,102 L62,155 Z" fill="#163A2A" />
+              <path d="M218,155 L238,105 L258,155 Z" fill="#163A2A" />
+
+              <!-- Snowy Hill -->
+              <ellipse cx="140" cy="162" rx="135" ry="22" fill="#FFFDF7" />
+
+              <!-- Warm Aura Behind Couple -->
+              <circle cx="140" cy="112" r="52" fill="#FFE599" opacity="0.18" />
+
+              <!-- Floating Hearts -->
+              <text x="140" y="64" text-anchor="middle" font-size="16">❤️</text>
+              <text x="112" y="76" text-anchor="middle" font-size="11">✨</text>
+              <text x="168" y="76" text-anchor="middle" font-size="11">✨</text>
+
+              <!-- Goose & Duck Snuggling Close -->
+              <!-- Goose (Left, leaning head onto Duck) -->
+              <g transform="translate(115, 108)">
+                <path d="M-18,32 C-24,44 -14,54 4,54 C20,54 26,42 20,30 C16,20 12,8 12,-8 C12,-22 -10,-22 -10,-8 C-10,8 -13,20 -18,32 Z"
+                      fill="#FFFDF7" stroke="#4A3B32" stroke-width="2.2"/>
+                <!-- Happy closed eye -->
+                <path d="M-2,-10 Q1,-13 4,-10" fill="none" stroke="#3B2E2A" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="-5" cy="-6" r="3.5" fill="#FF9AA2" opacity="0.7"/>
+                <path d="M4,-8 C11,-9 15,-6 14,-3 C13,0 6,0 3,-2 Z" fill="#F59B42" stroke="#4A3B32" stroke-width="1.6"/>
+                <!-- Santa hat -->
+                <g transform="translate(0, -20) rotate(-12)">
+                  <path d="M-12,3 C-10,-12 5,-18 15,-8 C18,-4 18,1 16,3 Z" fill="#B82534" stroke="#4A3B32" stroke-width="1.8"/>
+                  <circle cx="17" cy="-5" r="4" fill="#FFFDF7" stroke="#4A3B32" stroke-width="1.5"/>
+                  <rect x="-13" y="0" width="27" height="6" rx="3" fill="#FFFDF7" stroke="#4A3B32" stroke-width="1.5"/>
+                </g>
+              </g>
+
+              <!-- Duck (Right, cozying up) -->
+              <g transform="translate(164, 116)">
+                <ellipse cx="0" cy="26" rx="22" ry="20" fill="#FFE89E" stroke="#4A3B32" stroke-width="2.2"/>
+                <circle cx="-2" cy="-4" r="18" fill="#FFE89E" stroke="#4A3B32" stroke-width="2.2"/>
+                <!-- Scarf -->
+                <path d="M-16,11 Q-2,17 12,11 L14,17 Q-2,23 -18,17 Z" fill="#A8242E" stroke="#4A3B32" stroke-width="1.8"/>
+                <!-- Happy closed eye -->
+                <path d="M-8,-6 Q-5,-9 -2,-6" fill="none" stroke="#3B2E2A" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="4" cy="-2" r="3.8" fill="#FF8C94" opacity="0.75"/>
+                <ellipse cx="-8" cy="-1" rx="6.5" ry="3.8" fill="#F59B42" stroke="#4A3B32" stroke-width="1.6"/>
+                <!-- Wing wrapping around Goose -->
+                <path d="M-16,18 C-28,18 -32,30 -20,34 C-12,36 -10,26 -14,22" fill="#FAD975" stroke="#4A3B32" stroke-width="1.8"/>
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-black text-gold-light tracking-wide">
+            給最喜歡的臭鴨 · 聖誕快樂
+          </h2>
+        </div>
+
+        <!-- Verbatim Letter Content -->
+        <div class="p-6 sm:p-8 bg-[#FFFDF7] relative">
+          <!-- Subtle Decorative Border Frame Inside Letter -->
+          <div class="rounded-2xl border-2 border-gold/50 bg-cream-warm/45 p-5 sm:p-6 shadow-inner">
+            <div class="space-y-4 text-[15px] sm:text-base text-[#2C221E] font-medium leading-[1.85] tracking-wide">
+              <p class="text-lg sm:text-xl font-black text-wine">
+                臭鴨～～聖誕快樂！🎄❤️
+              </p>
+              <p>
+                我真的好開心，能有一個你這麼喜歡、這麼期待的節日，也好開心今年又能和你一起過聖誕節！
+              </p>
+              <p>
+                希望我準備的這份小小禮物，能讓你更喜歡聖誕節一點點，也希望每年的聖誕節，都能成為你期待的日子。
+              </p>
+              <p>
+                我的臭鴨才不是孤單的臭鴨呢！你有一隻超級愛你、很黏你、偶爾愛耍臭的臭鵝，想陪你度過好多好多個節日，把平凡的日子也變得閃閃發亮。
+              </p>
+              <p>
+                希望以後每年的聖誕節，我都還能陪在你身邊！
+              </p>
+              <p class="text-base sm:text-lg font-black text-wine pt-1">
+                臭鵝最喜歡臭鴨了！愛你呦～～啾咪！😘
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gold-dark/30 flex items-center justify-between text-xs sm:text-sm font-bold text-pine">
+              <span>2026 年 12 月 25 日</span>
+              <span>永遠黏著你的 臭鵝 🦢❤️</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons on Final Card -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="openVoucherModal()"
+              class="btn-festive py-3.5 px-4 rounded-2xl bg-pine hover:bg-pine-light text-gold-light font-black text-sm sm:text-base shadow-md border border-gold flex items-center justify-center gap-1.5">
+              <span>重溫兌換券</span>
+              <span>🎟️</span>
+            </button>
+            <button onclick="triggerCelebrationConfetti()"
+              class="btn-festive py-3.5 px-4 rounded-2xl bg-gradient-to-r from-wine to-wine-light text-cream font-black text-sm sm:text-base shadow-md border border-gold flex items-center justify-center gap-1.5">
+              <span>再撒一次聖誕彩帶</span>
+              <span>🎉</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== VOUCHER REVIEW MODAL ==================== -->
+  <div id="voucher-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="paper-card rounded-3xl max-w-md w-full p-5 sm:p-6 relative stage-enter">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-black text-wine bg-wine/10 px-3 py-1 rounded-full">
+          🎟️ 你的專屬聖誕兌換券
+        </span>
+        <button onclick="closeVoucherModal()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cloned Voucher View -->
+      <div class="ticket-border rounded-2xl p-4 text-left">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-gold-dark/50 pb-2 mb-2.5">
+          <span class="px-2 py-0.5 rounded-full bg-wine text-cream text-[11px] font-black">
+            限定只有一張 · 終身有效
+          </span>
+          <span class="text-[11px] font-mono font-bold text-pine">NO. 2026-1225-LOVE</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-black text-pine mb-2">
+          臭鵝專屬 · 聖誕終極願望兌換券
+        </h3>
+        <div class="bg-white/85 rounded-xl p-3 border border-gold/60 text-xs text-stone-700 space-y-1">
+          <p class="font-bold text-pine">🎁 可兌換「臭鵝無條件陪伴／專屬約會／任選美食大餐／實現一個小願望」一次！</p>
+          <p class="text-wine font-bold pt-1">📸 請截圖或下載保存，使用時出示給臭鵝核銷 🦢❤️</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <button type="button" onclick="downloadVoucherImage(event, 'modal-dl-msg')"
+          class="btn-festive w-full py-3 rounded-xl bg-gradient-to-r from-gold to-gold-dark text-pine-dark font-black text-sm border border-pine">
+          下載兌換券圖片 💾
+        </button>
+        <p id="modal-dl-msg" class="text-[11px] text-center text-stone-600">
+          若無法自動下載，請直接手機截圖保存喔！📱✨
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden High-Res Canvas for Generating Downloadable Voucher PNG -->
+  <canvas id="voucher-export-canvas" width="900" height="560" class="hidden"></canvas>
+
+  <script>
+    /* ==========================================================================
+       1. AMBIENT SNOWFALL & CONFETTI PARTICLE ENGINE (HTML5 Canvas)
+       ========================================================================== */
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let snowflakes = [];
+    let confetti = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    // Initialize gentle snow
+    function initSnow() {
+      const count = Math.min(65, Math.floor(window.innerWidth / 12));
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * fxCanvas.width,
+          y: Math.random() * fxCanvas.height,
+          r: Math.random() * 2.8 + 1.2,
+          speedY: Math.random() * 0.85 + 0.35,
+          speedX: (Math.random() - 0.5) * 0.45,
+          opacity: Math.random() * 0.65 + 0.25
+        });
+      }
+    }
+    initSnow();
+
+    // Spawn celebratory confetti bursts
+    function triggerCelebrationConfetti() {
+      playChime('celebrate');
+      const colors = ['#F3C65F', '#FFE599', '#D93848', '#FFFDF7', '#57B57E', '#FF8C94'];
+      for (let i = 0; i < 85; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 6 + 3;
+        confetti.push({
+          x: fxCanvas.width * (0.25 + Math.random() * 0.5),
+          y: fxCanvas.height * 0.38,
+          vx: Math.cos(angle) * velocity,
+          vy: Math.sin(angle) * velocity - 4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          life: 130 + Math.random() * 50
+        });
+      }
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      // Render Snowflakes
+      for (let s of snowflakes) {
+        s.y += s.speedY;
+        s.x += s.speedX + Math.sin(s.y * 0.015) * 0.25;
+        if (s.y > fxCanvas.height + 5) {
+          s.y = -5;
+          s.x = Math.random() * fxCanvas.width;
+        }
+        if (s.x > fxCanvas.width) s.x = 0;
+        if (s.x < 0) s.x = fxCanvas.width;
+
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        fxCtx.fillStyle = `rgba(255, 253, 247, ${s.opacity})`;
+        fxCtx.fill();
+      }
+
+      // Render Confetti
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.16; // gravity
+        c.vx *= 0.985;
+        c.rotation += c.rotSpeed;
+        c.life--;
+
+        fxCtx.save();
+        fxCtx.translate(c.x, c.y);
+        fxCtx.rotate((c.rotation * Math.PI) / 180);
+        fxCtx.fillStyle = c.color;
+        fxCtx.globalAlpha = Math.min(1, c.life / 30);
+        fxCtx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
+        fxCtx.restore();
+
+        if (c.life <= 0) confetti.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateFx);
+    }
+    animateFx();
+
+
+    /* ==========================================================================
+       2. WEB AUDIO API GENTLE FESTIVE CHIMES (Zero External Audio Dependencies)
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
+      document.getElementById('sound-text').textContent = soundEnabled ? '聖誕音效：開' : '聖誕音效：關';
+      if (soundEnabled) playChime('click');
+    }
+
+    function playChime(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const playNote = (freq, startOffset, duration, gainVal = 0.08) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (type === 'click') {
+          playNote(659.25, 0, 0.14, 0.06); // E5
+        } else if (type === 'sweet') {
+          playNote(523.25, 0, 0.2, 0.07);    // C5
+          playNote(659.25, 0.09, 0.22, 0.07); // E5
+          playNote(783.99, 0.18, 0.35, 0.08); // G5
+        } else if (type === 'paddle') {
+          playNote(380 + Math.random() * 90, 0, 0.08, 0.04);
+        } else if (type === 'celebrate') {
+          playNote(523.25, 0, 0.22, 0.08);    // C5
+          playNote(659.25, 0.08, 0.22, 0.08); // E5
+          playNote(783.99, 0.16, 0.24, 0.08); // G5
+          playNote(1046.50, 0.26, 0.5, 0.09); // C6
+        }
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+
+    /* ==========================================================================
+       3. STAGE NAVIGATION & PROGRESS TRACKER
+       ========================================================================== */
+    let currentStage = 0;
+
+    function goToStage(stageNum) {
+      playChime('click');
+      for (let i = 0; i <= 5; i++) {
+        const el = document.getElementById(`stage-${i}`);
+        if (el) el.classList.add('hidden');
+      }
+      const target = document.getElementById(`stage-${stageNum}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('stage-enter');
+        void target.offsetWidth; // trigger reflow
+        target.classList.add('stage-enter');
+      }
+
+      currentStage = stageNum;
+      const progBar = document.getElementById('progress-bar');
+      if (stageNum >= 1 && stageNum <= 5) {
+        progBar.classList.remove('hidden');
+        progBar.classList.add('flex');
+        document.getElementById('prog-label').textContent = `${stageNum}/5`;
+        for (let p = 1; p <= 5; p++) {
+          const pill = document.getElementById(`prog-${p}`);
+          if (p <= stageNum) {
+            pill.classList.remove('bg-white/20');
+            pill.classList.add('bg-gold');
+          } else {
+            pill.classList.add('bg-white/20');
+            pill.classList.remove('bg-gold');
+          }
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Initialize stage-specific content
+      if (stageNum === 1) renderQuizQuestion();
+      if (stageNum === 2) resetSwimRaceUI();
+      if (stageNum === 3) initMemoryGame();
+      if (stageNum === 5) triggerCelebrationConfetti();
+    }
+
+    function startAdventure() {
+      getAudioCtx();
+      goToStage(1);
+    }
+
+
+    /* ==========================================================================
+       4. STAGE 1: 走心 3 題默契問答 (HEARTFELT QUIZ)
+       ========================================================================== */
+    const quizData = [
+      {
+        question: '1. 誠實回答～你最喜歡臭鵝的哪一點呢？🦢',
+        options: [
+          {
+            text: 'A. 偶爾愛耍臭卻超級可愛的反差萌',
+            praise: '算你有眼光！被你發現臭鵝耍臭背後的撒嬌小心機啦～獎勵大大抱抱一個 💛'
+          },
+          {
+            text: 'B. 總是黏著我，把平凡日子變閃亮的樣子',
+            praise: '天啊臭鴨也太會說話了吧！臭鵝聽到心都融化了，以後還要繼續黏著你一輩子喔 🥰'
+          },
+          {
+            text: 'C. 溫柔體貼又用心準備小驚喜的可愛模樣',
+            praise: '誇誇接收成功！因為對象是值得被好好珍惜的臭鴨，臭鵝才想把最好的都給你呀 ✨'
+          }
+        ]
+      },
+      {
+        question: '2. 還記得第一次見到臭鵝的時候，心裡是什麼感覺嗎？💫',
+        options: [
+          {
+            text: 'A. 覺得這隻鵝怎麼這麼可愛，讓人忍不住想靠近',
+            praise: '嘿嘿～原來臭鴨那時候就已經偷偷被臭鵝吸引啦！很有眼光喔給滿分 💯❤️'
+          },
+          {
+            text: 'B. 有種一見如故、想一直認識下去的心動感',
+            praise: '好浪漫喔！臭鵝那時候也覺得跟你相處起來特別自在，這就是命定的默契吧 🎄'
+          },
+          {
+            text: 'C. 覺得眼睛一亮，周圍空氣突然變得很溫暖',
+            praise: '哇～臭鴨這句話甜度超標啦！謝謝你從第一眼就給臭鵝這麼多溫柔 💛'
+          }
+        ]
+      },
+      {
+        question: '3. 未來最想跟臭鵝一起完成什麼事呢？🌟',
+        options: [
+          {
+            text: 'A. 一起去好多沒去過的地方旅行、看浪漫的雪',
+            praise: '約定好了喔！不管去哪裡，只要身邊有臭鴨牽著手，就是臭鵝最期待的風景 ✈️❄️'
+          },
+          {
+            text: 'B. 把以後每一個平凡的節日都過得很有儀式感',
+            praise: '這完全說中臭鵝的心願！以後每年的聖誕節、紀念日，我們都要一起閃閃發亮 🕯️❤️'
+          },
+          {
+            text: 'C. 牽著手一起慢慢變老、永遠當彼此最安心的靠山',
+            praise: '犯規！這題答案太走心了啦，臭鵝都要感動到眼眶泛淚了～愛你呦臭鴨！😘'
+          }
+        ]
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const item = quizData[quizIdx];
+      document.getElementById('quiz-counter').textContent = `第 ${quizIdx + 1} / ${quizData.length} 題`;
+      document.getElementById('quiz-question').textContent = item.question;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const optionsBox = document.getElementById('quiz-options');
+      optionsBox.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'w-full text-left p-4 rounded-2xl bg-white hover:bg-cream-warm border-2 border-cream-border hover:border-gold transition font-bold text-sm sm:text-base text-pine shadow-sm flex items-center justify-between gap-2';
+        btn.innerHTML = `<span>${opt.text}</span><span class="text-gold-dark text-lg shrink-0">♡</span>`;
+        btn.onclick = () => selectQuizOption(idx, btn);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(optIdx, clickedBtn) {
+      playChime('sweet');
+      const item = quizData[quizIdx];
+      const allBtns = document.getElementById('quiz-options').querySelectorAll('button');
+      allBtns.forEach((b) => {
+        b.classList.remove('border-wine', 'bg-wine/10');
+        b.classList.add('border-cream-border', 'bg-white');
+      });
+      clickedBtn.classList.remove('border-cream-border', 'bg-white');
+      clickedBtn.classList.add('border-wine', 'bg-wine/10');
+
+      document.getElementById('quiz-praise-text').textContent = item.options[optIdx].praise;
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (quizIdx < quizData.length - 1) {
+        nextBtn.textContent = '下一題 ➜';
+      } else {
+        nextBtn.textContent = '默契滿分！進入第二關 🏊‍♂️ ➜';
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (quizIdx < quizData.length - 1) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        triggerCelebrationConfetti();
+        goToStage(2);
+      }
+    }
+
+
+    /* ==========================================================================
+       5. STAGE 2: 極速聖誕泳池大對決 (FAST-PACED SWIM RACE)
+       ========================================================================== */
+    let raceActive = false;
+    let gooseProgress = 0; // 0 to 100
+    let duckProgress = 0;  // 0 to 100
+    let raceAnimId = null;
+    let lastFrameTime = 0;
+
+    function getTrackWidth() {
+      const lane = document.getElementById('swimmer-goose').parentElement;
+      return Math.max(180, lane.clientWidth - 78);
+    }
+
+    function updateSwimmerPositions() {
+      const maxPx = getTrackWidth();
+      const gooseEl = document.getElementById('swimmer-goose');
+      const duckEl = document.getElementById('swimmer-duck');
+      gooseEl.style.transform = `translateX(${(gooseProgress / 100) * maxPx}px)`;
+      duckEl.style.transform = `translateX(${(duckProgress / 100) * maxPx}px)`;
+    }
+
+    function resetSwimRaceUI() {
+      raceActive = false;
+      if (raceAnimId) cancelAnimationFrame(raceAnimId);
+      gooseProgress = 0;
+      duckProgress = 0;
+      updateSwimmerPositions();
+
+      document.getElementById('swim-overlay').classList.remove('hidden');
+      document.getElementById('swim-overlay-title').textContent = '準備好跟臭鵝比賽了嗎？';
+      document.getElementById('swim-overlay-sub').textContent =
+        '提示：臭鵝可是泳池小霸王，開賽後要連點「用力划水」不能停喔！';
+      document.getElementById('swim-start-btn').textContent = '鳴槍開賽！🏊‍♂️💨';
+      document.getElementById('paddle-btn').disabled = true;
+      document.getElementById('swim-win-bar').classList.add('hidden');
+    }
+
+    function startSwimRace() {
+      playChime('click');
+      gooseProgress = 0;
+      duckProgress = 0;
+      updateSwimmerPositions();
+
+      document.getElementById('swim-overlay').classList.add('hidden');
+      document.getElementById('swim-win-bar').classList.add('hidden');
+      const paddleBtn = document.getElementById('paddle-btn');
+      paddleBtn.disabled = false;
+
+      raceActive = true;
+      lastFrameTime = performance.now();
+      raceAnimId = requestAnimationFrame(swimLoop);
+    }
+
+    function swimLoop(now) {
+      if (!raceActive) return;
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      // 臭鵝 swims very fast! (~25.5% per second -> ~3.9 seconds to finish, with slight sprint bursts)
+      const burst = 1 + 0.16 * Math.sin(now * 0.008);
+      gooseProgress += 25.2 * burst * dt;
+
+      if (gooseProgress >= 100) {
+        gooseProgress = 100;
+        updateSwimmerPositions();
+        finishSwimRace(false);
+        return;
+      }
+
+      updateSwimmerPositions();
+      raceAnimId = requestAnimationFrame(swimLoop);
+    }
+
+    function paddleDuck(e) {
+      if (e) e.preventDefault();
+      if (!raceActive) return;
+      playChime('paddle');
+
+      // Each tap pushes 臭鴨 forward by ~4.4% (requires ~23 rapid taps in < 3.9s -> thrilling & winnable!)
+      duckProgress += 4.4;
+      if (duckProgress >= 100) {
+        duckProgress = 100;
+        updateSwimmerPositions();
+        finishSwimRace(true);
+        return;
+      }
+      updateSwimmerPositions();
+    }
+
+    // Keyboard spacebar support for desktop
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && currentStage === 2 && raceActive) {
+        e.preventDefault();
+        paddleDuck();
+      }
+    });
+
+    function finishSwimRace(duckWon) {
+      raceActive = false;
+      if (raceAnimId) cancelAnimationFrame(raceAnimId);
+      document.getElementById('paddle-btn').disabled = true;
+
+      const overlay = document.getElementById('swim-overlay');
+      const titleEl = document.getElementById('swim-overlay-title');
+      const subEl = document.getElementById('swim-overlay-sub');
+      const startBtn = document.getElementById('swim-start-btn');
+
+      overlay.classList.remove('hidden');
+
+      if (duckWon) {
+        triggerCelebrationConfetti();
+        titleEl.textContent = '太厲害啦！臭鴨奪冠！🏆';
+        subEl.textContent = '臭鵝甘拜下風啦～這手速不愧是我的超級臭鴨！';
+        startBtn.textContent = '再玩一次 🔄';
+        document.getElementById('swim-win-bar').classList.remove('hidden');
+      } else {
+        playChime('click');
+        titleEl.textContent = '略略略～臭鵝游太快啦！🦢💨';
+        subEl.textContent = '差一點點就追上了！臭鴨再游一次贏過我吧！';
+        startBtn.textContent = '再游一次 🔄';
+      }
+    }
+
+
+    /* ==========================================================================
+       6. STAGE 3: 16 張 (4x4) 聖誕翻翻樂記憶配對 (HAND-DRAWN SVGs + LABELS)
+       ========================================================================== */
+    const cardPairs = [
+      {
+        id: 'goose',
+        name: '聖誕臭鵝',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <path d="M26,56 C22,64 28,68 42,68 C54,68 58,60 54,52 C51,45 48,36 48,24 C48,14 34,14 34,24 C34,36 30,46 26,56 Z" fill="#FFFDF7" stroke="#5A4A42" stroke-width="2.2"/>
+          <circle cx="38" cy="22" r="2.2" fill="#3B2E2A"/><circle cx="46" cy="22" r="2.2" fill="#3B2E2A"/>
+          <circle cx="35" cy="26" r="3" fill="#FF9AA2" opacity="0.7"/>
+          <path d="M43,24 C50,23 54,26 53,29 C52,31 46,31 42,29 Z" fill="#F59B42" stroke="#5A4A42" stroke-width="1.6"/>
+          <path d="M32,14 C34,4 45,0 52,8 L53,14 Z" fill="#B82534" stroke="#5A4A42" stroke-width="1.8"/>
+          <circle cx="54" cy="9" r="3.5" fill="#FFFDF7" stroke="#5A4A42" stroke-width="1.5"/>
+          <rect x="30" y="12" width="24" height="5" rx="2.5" fill="#FFFDF7" stroke="#5A4A42" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: 'duck',
+        name: '暖暖臭鴨',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <ellipse cx="40" cy="54" rx="18" ry="14" fill="#FFE89E" stroke="#5A4A42" stroke-width="2.2"/>
+          <circle cx="40" cy="28" r="16" fill="#FFE89E" stroke="#5A4A42" stroke-width="2.2"/>
+          <path d="M27,41 Q40,46 53,41 L55,46 Q40,52 25,46 Z" fill="#A8242E" stroke="#5A4A42" stroke-width="1.8"/>
+          <path d="M46,45 L51,58 L57,56 L52,43 Z" fill="#A8242E" stroke="#5A4A42" stroke-width="1.8"/>
+          <circle cx="34" cy="26" r="2.2" fill="#3B2E2A"/><circle cx="46" cy="26" r="2.2" fill="#3B2E2A"/>
+          <circle cx="30" cy="30" r="3.2" fill="#FF8C94" opacity="0.75"/><circle cx="50" cy="30" r="3.2" fill="#FF8C94" opacity="0.75"/>
+          <ellipse cx="40" cy="31" rx="6.5" ry="3.5" fill="#F59B42" stroke="#5A4A42" stroke-width="1.6"/>
+        </svg>`
+      },
+      {
+        id: 'wreath',
+        name: '幸福花圈',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <circle cx="40" cy="38" r="22" fill="none" stroke="#1E563B" stroke-width="11"/>
+          <circle cx="40" cy="38" r="22" fill="none" stroke="#469D6C" stroke-width="6" stroke-dasharray="6 4"/>
+          <path d="M32,16 L40,22 L48,16 L46,25 L34,25 Z" fill="#B82534" stroke="#5A4A42" stroke-width="1.5"/>
+          <circle cx="24" cy="32" r="3" fill="#D93848"/><circle cx="56" cy="34" r="3" fill="#D93848"/>
+          <circle cx="32" cy="56" r="3" fill="#F3C65F"/><circle cx="48" cy="55" r="3" fill="#F3C65F"/>
+        </svg>`
+      },
+      {
+        id: 'gingerbread',
+        name: '甜蜜薑餅',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <circle cx="40" cy="20" r="11" fill="#C97B42" stroke="#5A4A42" stroke-width="2"/>
+          <path d="M22,34 L58,34 L52,42 L50,62 L42,62 L40,48 L38,62 L30,62 L28,42 Z" fill="#C97B42" stroke="#5A4A42" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="36" cy="18" r="1.6" fill="#FFFDF7"/><circle cx="44" cy="18" r="1.6" fill="#FFFDF7"/>
+          <path d="M36,23 Q40,27 44,23" fill="none" stroke="#FFFDF7" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="40" cy="39" r="2.2" fill="#D93848"/><circle cx="40" cy="46" r="2.2" fill="#469D6C"/>
+        </svg>`
+      },
+      {
+        id: 'cocoa',
+        name: '暖呼呼可可',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <path d="M54,32 C63,32 63,48 54,48" fill="none" stroke="#8E1B24" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M24,26 L56,26 L52,58 C51,62 29,62 28,58 Z" fill="#A8242E" stroke="#5A4A42" stroke-width="2"/>
+          <ellipse cx="40" cy="26" rx="16" ry="4.5" fill="#6E3B26" stroke="#5A4A42" stroke-width="1.5"/>
+          <rect x="31" y="21" width="7" height="6" rx="2" fill="#FFFDF7" stroke="#5A4A42" stroke-width="1.2"/>
+          <rect x="41" y="22" width="7" height="6" rx="2" fill="#FFFDF7" stroke="#5A4A42" stroke-width="1.2"/>
+          <path d="M34,14 Q32,9 35,5 M44,14 Q42,9 45,5" fill="none" stroke="#C9962B" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'snowglobe',
+        name: '冬日雪球',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <circle cx="40" cy="34" r="22" fill="#E3F5FF" stroke="#5A4A42" stroke-width="2"/>
+          <path d="M40,20 L31,38 L49,38 Z" fill="#24523E"/>
+          <path d="M40,28 L29,46 L51,46 Z" fill="#183E2E"/>
+          <circle cx="31" cy="26" r="1.8" fill="#FFF"/><circle cx="49" cy="28" r="1.8" fill="#FFF"/><circle cx="35" cy="19" r="1.5" fill="#FFF"/>
+          <path d="M24,52 L56,52 L60,62 L20,62 Z" fill="#8E1B24" stroke="#5A4A42" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="28" y="55" width="24" height="4" rx="2" fill="#F3C65F"/>
+        </svg>`
+      },
+      {
+        id: 'giftbox',
+        name: '驚喜禮盒',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <rect x="22" y="30" width="36" height="30" rx="4" fill="#B02732" stroke="#5A4A42" stroke-width="2"/>
+          <rect x="19" y="23" width="42" height="9" rx="3" fill="#D93848" stroke="#5A4A42" stroke-width="2"/>
+          <rect x="36" y="23" width="8" height="37" fill="#F3C65F" stroke="#5A4A42" stroke-width="1.5"/>
+          <path d="M40,23 C30,12 24,20 35,23 M40,23 C50,12 56,20 45,23" fill="#F3C65F" stroke="#5A4A42" stroke-width="1.8"/>
+        </svg>`
+      },
+      {
+        id: 'candycane',
+        name: '聖誕拐杖糖',
+        svg: `<svg viewBox="0 0 80 72" class="w-12 h-11 sm:w-14 sm:h-12">
+          <path d="M32,26 C32,12 52,12 52,26 L52,58 C52,62 44,62 44,58 L44,26 C44,20 40,20 40,26 C40,30 32,30 32,26 Z"
+                fill="#FFFDF7" stroke="#5A4A42" stroke-width="2"/>
+          <line x1="44" y1="34" x2="52" y2="38" stroke="#B82534" stroke-width="4"/>
+          <line x1="44" y1="45" x2="52" y2="49" stroke="#B82534" stroke-width="4"/>
+          <line x1="34" y1="18" x2="41" y2="22" stroke="#B82534" stroke-width="4"/>
+          <circle cx="32" cy="48" r="5" fill="#469D6C" stroke="#5A4A42" stroke-width="1.5"/>
+          <circle cx="36" cy="52" r="2.8" fill="#D93848"/>
+        </svg>`
+      }
+    ];
+
+    let memoryCards = [];
+    let flippedIndices = [];
+    let matchedCount = 0;
+    let lockBoard = false;
+
+    function initMemoryGame() {
+      matchedCount = 0;
+      flippedIndices = [];
+      lockBoard = false;
+      document.getElementById('match-counter').textContent = '已配對：0 / 8 對';
+      document.getElementById('memory-complete').classList.add('hidden');
+
+      // Duplicate & Fisher-Yates shuffle
+      const deck = [...cardPairs, ...cardPairs];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      memoryCards = deck;
+
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+
+      deck.forEach((card, index) => {
+        const cardEl = document.createElement('div');
+        cardEl.className = 'memory-card';
+        cardEl.dataset.index = index;
+        cardEl.innerHTML = `
+          <div class="memory-card-inner">
+            <!-- Card Back -->
+            <div class="memory-card-back flex flex-col items-center justify-center p-1">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-gold/50 flex items-center justify-center text-gold-light text-base sm:text-lg">
+                🎄
+              </div>
+              <span class="text-[9px] text-gold-light/80 font-bold mt-1 tracking-widest">2026</span>
+            </div>
+            <!-- Card Front -->
+            <div class="memory-card-front flex flex-col items-center justify-center p-1">
+              ${card.svg}
+              <span class="text-[10px] sm:text-xs font-black text-pine mt-0.5 leading-none text-center">
+                ${card.name}
+              </span>
+            </div>
+          </div>
+        `;
+        cardEl.onclick = () => flipMemoryCard(index, cardEl);
+        grid.appendChild(cardEl);
+      });
+    }
+
+    function flipMemoryCard(index, cardEl) {
+      if (lockBoard) return;
+      if (cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+
+      playChime('click');
+      cardEl.classList.add('flipped');
+      flippedIndices.push({ index, el: cardEl, id: memoryCards[index].id });
+
+      if (flippedIndices.length === 2) {
+        lockBoard = true;
+        const [first, second] = flippedIndices;
+
+        if (first.id === second.id) {
+          // Match!
+          playChime('sweet');
+          setTimeout(() => {
+            first.el.classList.add('matched');
+            second.el.classList.add('matched');
+            flippedIndices = [];
+            lockBoard = false;
+            matchedCount++;
+            document.getElementById('match-counter').textContent = `已配對：${matchedCount} / 8 對`;
+
+            if (matchedCount === 8) {
+              triggerCelebrationConfetti();
+              document.getElementById('memory-complete').classList.remove('hidden');
+            }
+          }, 320);
+        } else {
+          // Not a match
+          setTimeout(() => {
+            first.el.classList.remove('flipped');
+            second.el.classList.remove('flipped');
+            flippedIndices = [];
+            lockBoard = false;
+          }, 760);
+        }
+      }
+    }
+
+
+    /* ==========================================================================
+       7. STAGE 4: 唯一聖誕盲盒扭蛋機 & SAFE CANVAS VOUCHER DOWNLOAD
+       ========================================================================== */
+    let gashaponSpun = false;
+
+    function spinGashapon() {
+      if (gashaponSpun) return;
+      gashaponSpun = true;
+
+      playChime('click');
+      const btn = document.getElementById('spin-gashapon-btn');
+      btn.disabled = true;
+      btn.textContent = '扭蛋轉動中... ✨';
+
+      const svgWrap = document.getElementById('gashapon-svg-wrap');
+      svgWrap.classList.add('shake-machine');
+
+      setTimeout(() => {
+        svgWrap.classList.remove('shake-machine');
+        triggerCelebrationConfetti();
+        document.getElementById('gashapon-machine-box').classList.add('hidden');
+        document.getElementById('voucher-reveal-box').classList.remove('hidden');
+      }, 950);
+    }
+
+    // Draw high-resolution festive voucher onto hidden canvas
+    function renderVoucherCanvas() {
+      const canvas = document.getElementById('voucher-export-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Outer Pine Green Festive Frame
+      ctx.fillStyle = '#0F291E';
+      ctx.fillRect(0, 0, W, H);
+
+      // Gold outer trim
+      ctx.strokeStyle = '#F3C65F';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      // Cream inner ticket background
+      ctx.fillStyle = '#FFFDF7';
+      ctx.beginPath();
+      ctx.roundRect(38, 38, W - 76, H - 76, 24);
+      ctx.fill();
+
+      ctx.strokeStyle = '#D9A438';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Top Header Banner
+      ctx.fillStyle = '#8E1B24';
+      ctx.beginPath();
+      ctx.roundRect(62, 58, 330, 42, 21);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFE7A3';
+      ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+      ctx.fillText('✨ 限定只有一張 · 終身有效', 84, 86);
+
+      ctx.fillStyle = '#0F291E';
+      ctx.font = 'bold 20px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('NO. 2026-1225-LOVE', W - 66, 86);
+      ctx.textAlign = 'left';
+
+      // Dashed Divider
+      ctx.setLineDash([10, 8]);
+      ctx.strokeStyle = '#C9962B';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(62, 118);
+      ctx.lineTo(W - 62, 118);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Main Title
+      ctx.fillStyle = '#0F291E';
+      ctx.font = '900 38px "Noto Sans TC", sans-serif';
+      ctx.fillText('臭鵝專屬 · 聖誕終極願望兌換券', 64, 174);
+
+      ctx.fillStyle = '#8E1B24';
+      ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+      ctx.fillText('2026.12.25 聖誕特別發行  |  全宇宙僅此一張', 64, 212);
+
+      // Privilege Box
+      ctx.fillStyle = '#F9F3E3';
+      ctx.beginPath();
+      ctx.roundRect(62, 236, W - 124, 210, 18);
+      ctx.fill();
+      ctx.strokeStyle = '#E8D5A7';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#0F291E';
+      ctx.font = 'bold 23px "Noto Sans TC", sans-serif';
+      ctx.fillText('🎁 憑本券可向「臭鵝」無條件兌換以下任一特權一次：', 86, 278);
+
+      ctx.fillStyle = '#2C221E';
+      ctx.font = '500 22px "Noto Sans TC", sans-serif';
+      ctx.fillText('• 臭鵝全天無條件黏踢踢陪伴 🦢❤️', 98, 318);
+      ctx.fillText('• 專屬浪漫約會行程（臭鴨全權決定！）', 98, 354);
+      ctx.fillText('• 任選一頓想吃的聖誕／新年美食大餐 🍽️', 98, 390);
+      ctx.fillText('• 實現臭鴨心中的一個專屬小願望 ✨', 98, 426);
+
+      // Footer Note
+      ctx.fillStyle = '#8E1B24';
+      ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
+      ctx.fillText('※ 使用時請務必出示本券給臭鵝核銷喔！ 🦢 × 🦆', 64, 488);
+
+      return canvas;
+    }
+
+    function downloadVoucherImage(event, msgElementId = 'download-status-msg') {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      playChime('click');
+      const statusEl = document.getElementById(msgElementId);
+
+      try {
+        const canvas = renderVoucherCanvas();
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            if (statusEl) {
+              statusEl.textContent =
+                '📱 若手機瀏覽器無法自動下載，請直接【手機截圖】保存這張畫面就可以囉！✨';
+              statusEl.classList.add('text-wine', 'font-bold');
+            }
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = '2026_臭鵝聖誕兌換券.png';
+          link.rel = 'noopener';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+          if (statusEl) {
+            statusEl.textContent =
+              '✅ 已嘗試下載圖片！若相簿沒看到或無法自動下載，請直接【手機截圖】保存這張畫面喔！📱✨';
+            statusEl.classList.add('text-pine', 'font-bold');
+          }
+        }, 'image/png');
+      } catch (err) {
+        // Safe fallback: never reload or navigate away
+        if (statusEl) {
+          statusEl.textContent =
+            '📱 若手機瀏覽器無法自動下載，請直接【手機截圖】保存這張畫面就可以囉！✨';
+          statusEl.classList.add('text-wine', 'font-bold');
+        }
+      }
+    }
+
+
+    /* ==========================================================================
+       8. STAGE 5: VOUCHER REVIEW MODAL CONTROLS
+       ========================================================================== */
+    function openVoucherModal() {
+      playChime('click');
+      document.getElementById('voucher-modal').classList.remove('hidden');
+    }
+
+    function closeVoucherModal() {
+      playChime('click');
+      document.getElementById('voucher-modal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
